@@ -102,8 +102,40 @@ main .ts input,main .ts select{padding:0 4px}
 #vbpm{font:700 clamp(48px,10vh,84px)/1 var(--sans);letter-spacing:-.05em}
 #cv{width:100%;max-width:min(520px,60vh);aspect-ratio:1;border:1px solid var(--ink);background:#000}
 #vzl{width:100%;max-width:min(520px,60vh);border:1px solid var(--ink);padding:9px 10px;text-align:center;font:11px/1.3 var(--mono);text-transform:uppercase}
+#tu{--pad:16px}
+#tu h2{font-size:30px;line-height:1;margin:0 0 14px}
+#tu h3{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+#tu .g>div,#tu .p{padding:var(--pad)}
+#tu label{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font:11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+#tu h3+label,#tu label:first-child{margin-top:0}
+#tu p,#tu .mono{font-size:11px;letter-spacing:.02em}#tu p{margin:0 0 8px}
+#tu button,#tu select,#tu input:not([type=checkbox]):not([type=range]){height:36px;padding:0 10px;line-height:1}
+#tu textarea{padding:8px 10px}
+#tu .g>div>select,#tu .g>div>input:not([type=checkbox]):not([type=range]){width:100%}
+#tu .row{gap:8px;margin:8px 0}
+#tu td button{height:28px;padding:0 8px}#tu td button+button{margin-left:4px}
+#tu input[type=range]{height:28px;margin:6px 0}
+#tu .ts input,#tu .ts select{padding:0 4px}
+#tu{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#tu .lh{display:flex;align-items:stretch;border-bottom:1px solid var(--ink)}#tu .lh .h{flex:1;align-self:center;padding:0 14px;font-size:20px}#tu .lh button{border:0;border-left:1px solid var(--ink);height:auto}
+#tu .vb{flex:1;overflow:auto}#tu .vb .g{max-width:1180px;margin:0 auto;border-right:0}
+#tu .vl{display:flex;flex-direction:column;align-items:center;gap:12px}
+#tu .vl{gap:14px}
+#tnote{font:700 clamp(96px,24vh,190px)/.85 var(--sans);letter-spacing:-.06em;min-height:1em;display:flex;align-items:baseline;justify-content:center}
+#tnote small{font:400 .22em var(--mono);letter-spacing:0;margin-left:.15em}
+#tnote.dim,#tcents.dim{opacity:.3}
+#tcents{font:12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tm{position:relative;height:72px;width:100%;max-width:min(520px,60vh);border:1px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10%)}
+.tm::before{content:"";position:absolute;left:45%;width:10%;top:0;bottom:0;background:var(--s);z-index:0}
+.tm::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);z-index:1}
+#tneedle{position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;background:var(--ink);z-index:2;transition:left .08s linear,opacity .2s;opacity:.25}
+#tneedle.on{opacity:1}
+.tk{display:flex;justify-content:space-between;width:100%;max-width:min(520px,60vh);font:11px var(--mono);margin-top:-6px}
+#tstat{width:100%;max-width:min(520px,60vh);border:1px solid var(--ink);padding:9px 10px;text-align:center;font:11px/1.3 var(--mono);text-transform:uppercase}
+#tstat.ok{background:var(--ink);color:var(--on)}
+.mark{cursor:pointer;user-select:none;-webkit-user-select:none}#hdr .mark:hover{opacity:.85}
 </style></head><body>
-<header><div class="mark">M//</div><div id="hi"></div>
+<header id="hdr"><div class="mark" id="mk" role="button" tabindex="0" title="Tuner">M//</div><div id="hi"></div>
 <nav><button data-tab="met" class="on">Metronome</button><button data-tab="set">Setlists</button><button data-tab="cfg">Settings</button></nav><button id="golive" class="solid" style="border:0;border-left:1px solid var(--ink)">Live ▣</button></header>
 <main>
 <section class="tab" id="t-met">
@@ -150,6 +182,11 @@ main .ts input,main .ts select{padding:0 4px}
 
 </main>
 
+<div id="tu" hidden><div class="lh"><div class="mark">M//</div><span class="h">Tuner</span><button id="tux">Exit</button></div>
+<div class="vb"><div class="g">
+<div class="vl"><div id="tnote" class="dim">—</div><div id="tcents" class="dim">PLAY A NOTE</div><div class="tm"><i id="tneedle"></i></div><div class="tk"><span>−50¢</span><span>0</span><span>+50¢</span></div><div id="tstat">—</div></div>
+<div><h3>Tuner</h3><label>Reference A4 (Hz)</label><div class="row"><button id="trm">−1</button><input type="number" id="tref" min="400" max="480" step="0.5" value="440"><button id="trp">+1</button></div><div class="row"><button id="tlisten" class="solid" style="flex:1">Listen</button></div><p class="mono" style="opacity:.75">Plays nothing. Listens through the microphone and shows the nearest note and how many cents sharp or flat it is.</p></div>
+</div></div></div>
 <div id="vz" hidden><div class="lh"><div class="mark">M//</div><span class="h">Poly</span><button id="vzx">Exit</button></div>
 <div class="vb"><div class="g">
 <div class="vl"><div class="h" id="vbpm">120</div><canvas id="cv"></canvas><div id="vzl"></div></div>
@@ -354,6 +391,34 @@ function vzDraw(){if($('#vz').hidden)return;const A=R.run?S:SM;const dpr=deviceP
  const l=`MAIN ${n}${cyc.length>1?' (CYCLE '+cyc.join('→')+')':''} ${A.polys.map(P=>' · '+P.a+':'+P.b+(P.on?'':' (off)')).join('')}`;if($('#vzl').textContent!=l)$('#vzl').textContent=l}
 (function vzLoop(){vzDraw();requestAnimationFrame(vzLoop)})();
 $('#vzb').onclick=()=>{$('#vz').hidden=false;ui()};$('#vzx').onclick=()=>$('#vz').hidden=true;$('#vzp').onclick=()=>R.run?stop():startMet();
+/* ---------- tuner ---------- */
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];let TU={on:false};
+function yin(b,sr){const W=4096,tmax=Math.min(Math.floor(sr/55),b.length-W-1),tmin=Math.floor(sr/1300);if(tmax<=tmin)return null;
+ const d=new Float32Array(tmax+2);for(let t=1;t<=tmax+1;t++){let q=0;for(let i=0;i<W;i++){const x=b[i]-b[i+t];q+=x*x}d[t]=q}
+ const c=new Float32Array(tmax+2);let run=0;for(let t=1;t<=tmax+1;t++){run+=d[t];c[t]=run?d[t]*t/run:1}
+ let t0=-1;for(let t=tmin;t<=tmax;t++){if(c[t]<.13){while(t+1<=tmax&&c[t+1]<c[t])t++;t0=t;break}}
+ if(t0<0)return null;const a=c[t0-1],m=c[t0],g=c[t0+1],den=2*(a-2*m+g),tau=den>0?t0+(a-g)/den:t0;return sr/tau}
+function tShow(f){const A=+$('#tref').value||440,mi=69+12*Math.log2(f/A),nn=Math.round(mi);let ce=(mi-nn)*100;
+ if(TU.nn!==nn){TU.sc=null;TU.nn=nn}TU.sc=TU.sc==null?ce:TU.sc*.5+ce*.5;ce=TU.sc;
+ $('#tnote').innerHTML=NN[((nn%12)+12)%12]+'<small>'+(Math.floor(nn/12)-1)+'</small>';$('#tnote').classList.remove('dim');$('#tcents').classList.remove('dim');
+ $('#tcents').textContent=(ce>=0?'+':'−')+Math.abs(ce).toFixed(1)+' ¢ · '+f.toFixed(2)+' Hz';
+ $('#tneedle').style.left=(50+Math.max(-50,Math.min(50,ce)))+'%';$('#tneedle').classList.add('on');
+ const ok=Math.abs(ce)<=3;$('#tstat').classList.toggle('ok',ok);$('#tstat').textContent=ok?'IN TUNE':ce<0?'FLAT ▲ TUNE UP':'SHARP ▼ TUNE DOWN'}
+function tIdle(){$('#tnote').classList.add('dim');$('#tcents').classList.add('dim');$('#tneedle').classList.remove('on');$('#tstat').classList.remove('ok');$('#tstat').textContent='LISTENING…'}
+function tTick(){if(!TU.on)return;const n=performance.now();
+ if(n-TU.t>45){TU.t=n;TU.an.getFloatTimeDomainData(TU.buf);const b=TU.buf;let r=0;for(let i=0;i<b.length;i++)r+=b[i]*b[i];r=Math.sqrt(r/b.length);
+  const f=r>.008?yin(b,TU.c.sampleRate):null;
+  if(f&&f>50&&f<1300){TU.h.push(f);if(TU.h.length>5)TU.h.shift();TU.l=n;tShow([...TU.h].sort((x,y)=>x-y)[TU.h.length>>1])}
+  else if(n-TU.l>700){TU.h=[];tIdle()}}
+ requestAnimationFrame(tTick)}
+async function tStart(){if(TU.on)return;$('#tstat').textContent='REQUESTING MICROPHONE…';
+ try{if(R.run)stop();const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),c=new(window.AudioContext||window.webkitAudioContext)(),an=c.createAnalyser();an.fftSize=8192;c.createMediaStreamSource(st).connect(an);
+  TU={on:true,st,c,an,buf:new Float32Array(8192),h:[],t:0,l:0,nn:null,sc:null};$('#tlisten').textContent='Stop';$('#tlisten').classList.remove('solid');tIdle();tTick()}
+ catch(e){$('#tstat').textContent='MICROPHONE UNAVAILABLE — ALLOW ACCESS IN YOUR BROWSER'}}
+function tStop(){if(TU.on){TU.on=false;TU.st.getTracks().forEach(t=>t.stop());try{TU.c.close()}catch(e){}}$('#tlisten').textContent='Listen';$('#tlisten').classList.add('solid');tIdle();$('#tstat').textContent='—'}
+$('#mk').onclick=()=>{$('#tu').hidden=false;tStart()};$('#mk').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('#mk').click()}});
+$('#tux').onclick=()=>{tStop();$('#tu').hidden=true};$('#tlisten').onclick=()=>TU.on?tStop():tStart();
+$('#trm').onclick=()=>{$('#tref').value=(+$('#tref').value||440)-1};$('#trp').onclick=()=>{$('#tref').value=(+$('#tref').value||440)+1};
 /* ---------- polyrhythm layers ---------- */
 const PS=[[3,2],[4,3],[5,4],[7,4],[5,3],[6,5]],PSN=['beep','wood','tick','cow','hat','kick'];
 function polyUI(){const h=SM.polys.map((p,i)=>`<div class="row pl"><input type="checkbox" data-pi="${i}" data-pf="on" ${p.on?'checked':''} title="on / off"><input type="number" min="1" max="32" data-pi="${i}" data-pf="a" value="${p.a}"><span>:</span><input type="number" min="1" max="32" data-pi="${i}" data-pf="b" value="${p.b}"><select data-pi="${i}" data-pf="snd">${SND.map(x=>`<option value="${x[0]}" ${x[0]==p.snd?'selected':''}>${x[1]}</option>`).join('')}</select><button data-pdel="${i}">×</button></div>`).join('')||'<p class="mono">No layers yet.</p>';$$('.plist').forEach(e=>e.innerHTML=h)}
